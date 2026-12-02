@@ -258,6 +258,15 @@ def postprocess_docx() -> None:
         else:
             cover_sect.append(v_align)
         ppr.append(cover_sect)
+        # 封面不显示页眉/页脚（与 PDF 的 @page :first 一致）
+        cover_section = next(
+            s for s in doc.sections if s._sectPr.getparent().tag == qn("w:pPr")
+        )
+        cover_section.different_first_page_header_footer = True
+        for part in (cover_section.first_page_header, cover_section.first_page_footer):
+            part.is_linked_to_previous = False
+            for para in part.paragraphs:
+                para.text = ""
         # 下一节从第 2 页开始，因此第一个 Heading 1 不再额外强制分页
         for p in doc.paragraphs:
             if p.style.name == "Heading 1":
