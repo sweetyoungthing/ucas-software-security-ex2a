@@ -158,12 +158,17 @@ pre {
   break-inside: avoid;
 }
 code {
-  font-family: "Menlo", "DejaVu Sans Mono", "FangSong_GB2312", "仿宋", monospace;
-  font-size: 8.8pt;
-  background: #f2f2f2;
-  padding: 0 1px;
+  font-family: "Times New Roman", "FangSong_GB2312", "FZFangSong-Z02", "仿宋", "FangSong", serif;
+  font-size: inherit;
+  background: none;
+  padding: 0;
 }
-pre code { background: none; padding: 0; font-size: 8.1pt; }
+pre code {
+  font-family: "Menlo", "DejaVu Sans Mono", "FangSong_GB2312", "仿宋", monospace;
+  background: none;
+  padding: 0;
+  font-size: 8.1pt;
+}
 
 /* ---------- 表格 ---------- */
 table {

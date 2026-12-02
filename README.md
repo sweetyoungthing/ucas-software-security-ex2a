@@ -5,7 +5,7 @@
 - 报告：`report/report.md`；构建后输出 `宋禹彤_202628015059017_ex2A_report.pdf/docx`。
 - 靶场：`targets/`，来源与哈希见 `targets/README.md`、`targets/SHA256SUMS`。
 - 证据：`evidence/`，包括 checksec、反汇编、gdb、运行日志、`verify.json`。
-- 计划仓库：https://github.com/sweetyoungthing/ucas-software-security-ex2a （待发布）。
+- GitHub 仓库：https://github.com/sweetyoungthing/ucas-software-security-ex2a。
 
 ## 快速开始
 

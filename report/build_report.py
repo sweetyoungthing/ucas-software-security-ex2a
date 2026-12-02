@@ -73,9 +73,10 @@ def ensure_reference_docx() -> None:
     sec.left_margin = Cm(1.9)
     sec.right_margin = Cm(1.9)
 
-    def set_font(style, ascii_font: str, ea_font: str, size: float, bold=None, color=None):
+    def set_font(style, ascii_font: str, ea_font: str, size: float | None, bold=None, color=None):
         style.font.name = ascii_font
-        style.font.size = Pt(size)
+        if size is not None:
+            style.font.size = Pt(size)
         if bold is not None:
             style.font.bold = bold
         if color:
@@ -179,7 +180,7 @@ def ensure_reference_docx() -> None:
     code.paragraph_format.space_after = Pt(0)
 
     verb = get_style("Verbatim Char", WD_STYLE_TYPE.CHARACTER)
-    set_font(verb, "Menlo", "仿宋", 9)
+    set_font(verb, "Times New Roman", "仿宋", None)
 
     doc.save(REF)
     print("[*] reference.docx 已生成", REF)
@@ -327,6 +328,17 @@ def postprocess_docx() -> None:
             tc_pr.append(shd)
         tr_pr = table.rows[0]._tr.get_or_add_trPr()
         tr_pr.append(OxmlElement("w:tblHeader"))
+
+    # 代码块内 pandoc 会给 run 附加 VerbatimChar；移除该字符样式以保留 Source Code 的 Menlo 8.5pt
+    for p_el in body.iter(qn("w:p")):
+        p_style = p_el.find(f"{qn('w:pPr')}/{qn('w:pStyle')}")
+        if p_style is not None and p_style.get(qn("w:val")) == "SourceCode":
+            for r_el in p_el.findall(qn("w:r")):
+                rpr = r_el.find(qn("w:rPr"))
+                if rpr is not None:
+                    for rs in rpr.findall(qn("w:rStyle")):
+                        if rs.get(qn("w:val")) == "VerbatimChar":
+                            rpr.remove(rs)
 
     doc.save(str(DOCX))
 
