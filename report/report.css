@@ -1,0 +1,220 @@
+/* 实验 2A 报告样式（WeasyPrint 70 / A4） */
+
+@page {
+  size: A4;
+  margin: 22mm 19mm 20mm 19mm;
+  @top-center {
+    content: "《软件与系统安全》实验 2A";
+    font-family: "Songti SC", "STSong", serif;
+    font-size: 8.5pt;
+    color: #777;
+  }
+  @bottom-center {
+    content: "第 " counter(page) " 页 / 共 " counter(pages) " 页";
+    font-family: "Songti SC", "STSong", serif;
+    font-size: 8.5pt;
+    color: #555;
+  }
+}
+
+@page :first {
+  @top-center { content: ""; }
+  @bottom-center { content: ""; }
+}
+
+html { font-size: 10.5pt; }
+body {
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-size: 10.5pt;
+  line-height: 1.68;
+  color: #111;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* ---------- 封面 ---------- */
+header#title-block-header {
+  padding-top: 62mm;
+  text-align: center;
+  break-after: page;
+}
+header#title-block-header h1.title {
+  font-family: "Heiti SC", "STHeiti", "Microsoft YaHei", sans-serif;
+  font-size: 30pt;
+  font-weight: bold;
+  color: #1F3864;
+  margin: 0 0 6mm 0;
+  line-height: 1.25;
+  bookmark-level: none;
+}
+header#title-block-header p.subtitle {
+  font-family: "Heiti SC", "STHeiti", sans-serif;
+  font-size: 15pt;
+  color: #333;
+  margin: 0 0 24mm 0;
+}
+header#title-block-header p.author {
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 13pt;
+  color: #111;
+  margin: 0 0 4mm 0;
+}
+header#title-block-header p.date {
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 11pt;
+  color: #555;
+  margin: 0;
+}
+
+/* ---------- 目录 ---------- */
+#TOC {
+  break-after: page;
+  font-size: 10pt;
+}
+#TOC::before {
+  content: "目录";
+  display: block;
+  font-family: "Heiti SC", "STHeiti", sans-serif;
+  font-size: 18pt;
+  font-weight: bold;
+  color: #1F3864;
+  border-bottom: 2px solid #1F3864;
+  padding-bottom: 3mm;
+  margin-bottom: 6mm;
+}
+#TOC ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#TOC li { margin: 0.35em 0; }
+#TOC ul ul { margin-left: 1.6em; font-size: 9.2pt; color: #333; }
+#TOC a {
+  color: #111;
+  text-decoration: none;
+}
+#TOC a::after {
+  content: leader('.') target-counter(attr(href), page);
+  color: #555;
+}
+
+/* ---------- 标题 ---------- */
+h1 {
+  font-family: "Heiti SC", "STHeiti", sans-serif;
+  font-size: 17pt;
+  font-weight: bold;
+  color: #1F3864;
+  border-bottom: 2px solid #1F3864;
+  padding-bottom: 2mm;
+  margin: 0 0 5mm 0;
+  break-before: page;
+  bookmark-level: 1;
+  line-height: 1.3;
+}
+h2 {
+  font-family: "Heiti SC", "STHeiti", sans-serif;
+  font-size: 13pt;
+  font-weight: bold;
+  color: #1F3864;
+  margin: 1.3em 0 0.45em 0;
+  break-after: avoid;
+  bookmark-level: 2;
+  line-height: 1.35;
+}
+h3 {
+  font-family: "Heiti SC", "STHeiti", sans-serif;
+  font-size: 11pt;
+  font-weight: bold;
+  color: #333;
+  margin: 1.1em 0 0.35em 0;
+  break-after: avoid;
+  bookmark-level: 3;
+}
+h4 {
+  font-family: "Heiti SC", "STHeiti", sans-serif;
+  font-size: 10.5pt;
+  font-weight: bold;
+  color: #333;
+  margin: 0.9em 0 0.3em 0;
+  break-after: avoid;
+}
+
+p { margin: 0 0 0.55em 0; }
+ul, ol { margin: 0.3em 0 0.6em 0; padding-left: 1.7em; }
+li { margin: 0.15em 0; }
+
+/* ---------- 代码 ---------- */
+pre {
+  background: #f6f8fa;
+  border: 1px solid #d8dee4;
+  border-left: 4px solid #1F3864;
+  padding: 2.2mm 3mm;
+  margin: 0.6em 0 0.9em 0;
+  font-family: "Menlo", "DejaVu Sans Mono", "Songti SC", monospace;
+  font-size: 8.1pt;
+  line-height: 1.38;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  break-inside: avoid;
+}
+code {
+  font-family: "Menlo", "DejaVu Sans Mono", "Songti SC", monospace;
+  font-size: 8.8pt;
+  background: #f2f2f2;
+  padding: 0 1px;
+}
+pre code { background: none; padding: 0; font-size: 8.1pt; }
+
+/* ---------- 表格 ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5em 0 1em 0;
+  font-size: 8.6pt;
+  line-height: 1.45;
+  break-inside: avoid;
+}
+th, td {
+  border: 0.6pt solid #999;
+  padding: 1.6mm 2mm;
+  vertical-align: top;
+  text-align: left;
+}
+th {
+  background: #D9E2F3;
+  font-family: "Heiti SC", "STHeiti", sans-serif;
+  font-weight: bold;
+}
+tr:nth-child(even) td { background: #FAFAFA; }
+
+/* ---------- 图 ---------- */
+figure {
+  margin: 0.8em 0 1em 0;
+  text-align: center;
+  break-inside: avoid;
+}
+figure img {
+  max-width: 100%;
+  height: auto;
+}
+figcaption {
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 8.5pt;
+  color: #555;
+  margin-top: 1.5mm;
+  text-align: center;
+}
+
+/* ---------- 引用与链接 ---------- */
+blockquote {
+  margin: 0.5em 0 0.8em 0;
+  padding: 2mm 3mm;
+  border-left: 3px solid #8FAADC;
+  background: #F3F6FC;
+  color: #222;
+}
+a { color: #1F3864; text-decoration: none; }
+strong { font-weight: bold; }
+
+/* 避免标题后立即分页 */
+h1 + h2, h2 + h3 { break-before: avoid; }
