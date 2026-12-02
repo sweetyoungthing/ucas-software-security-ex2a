@@ -6,3 +6,5 @@ report.build.md
 report.html
 report/reference.docx
 *.o
+*.core
+qemu_*.core
