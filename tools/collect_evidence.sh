@@ -3,6 +3,7 @@
 # 在实验容器内、源码根目录执行：
 #   ./tools/collect_evidence.sh
 set -euo pipefail
+ulimit -c 0 2>/dev/null || true
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 mkdir -p evidence/{checksec,disasm,gdb,runs}

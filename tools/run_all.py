@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import resource
 import platform
 import re
 import subprocess
@@ -69,6 +70,10 @@ def ensure_target() -> None:
 
 
 def main() -> int:
+    try:
+        resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    except (ValueError, OSError):
+        pass
     EVIDENCE.mkdir(exist_ok=True)
     RUNS.mkdir(parents=True, exist_ok=True)
     ensure_target()

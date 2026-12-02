@@ -14,6 +14,7 @@
 # 额外 gdb 命令可通过环境变量 GDB_COMMANDS 传入（分号分隔），例如：
 #   GDB_COMMANDS='x/8wx $esp;info proc mappings' tools/gdb_qemu.sh ...
 set -euo pipefail
+ulimit -c 0 2>/dev/null || true
 
 if [[ $# -lt 2 ]]; then
     echo "用法：$0 <binary> <breakpoint> [extra gdb args...]" >&2
