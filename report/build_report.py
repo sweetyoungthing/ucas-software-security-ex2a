@@ -153,7 +153,7 @@ def ensure_reference_docx() -> None:
     set_font(h3, "Times New Roman", "仿宋", 11.5, bold=True, color="333333")
 
     title = get_style("Title")
-    set_font(title, "Times New Roman", "仿宋", 26, bold=True, color="1F3864")
+    set_font(title, "Times New Roman", "仿宋", 26, bold=True, color="000000")
     title.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
     subtitle = get_style("Subtitle")
@@ -223,6 +223,8 @@ def build_docx() -> None:
 
 
 def postprocess_docx() -> None:
+    import copy
+
     from docx import Document
     from docx.enum.text import WD_ALIGN_PARAGRAPH
     from docx.oxml import OxmlElement
@@ -230,6 +232,37 @@ def postprocess_docx() -> None:
     from docx.shared import Pt
 
     doc = Document(str(DOCX))
+
+    # ---- 封面：单独一节，垂直居中；标题黑色 ----
+    body = doc.element.body
+    final_sect = body.find(qn("w:sectPr"))
+    date_para = next((p for p in doc.paragraphs if p.style.name == "Date"), None)
+    if final_sect is not None and date_para is not None:
+        ppr = date_para._p.get_or_add_pPr()
+        for old in ppr.findall(qn("w:sectPr")):
+            ppr.remove(old)
+        cover_sect = copy.deepcopy(final_sect)
+        type_el = OxmlElement("w:type")
+        type_el.set(qn("w:val"), "nextPage")
+        # schema order: header/footer refs, then type, then pgSz
+        pg_sz = cover_sect.find(qn("w:pgSz"))
+        if pg_sz is not None:
+            pg_sz.addprevious(type_el)
+        else:
+            cover_sect.insert(0, type_el)
+        v_align = OxmlElement("w:vAlign")
+        v_align.set(qn("w:val"), "center")
+        doc_grid = cover_sect.find(qn("w:docGrid"))
+        if doc_grid is not None:
+            doc_grid.addprevious(v_align)
+        else:
+            cover_sect.append(v_align)
+        ppr.append(cover_sect)
+        # 下一节从第 2 页开始，因此第一个 Heading 1 不再额外强制分页
+        for p in doc.paragraphs:
+            if p.style.name == "Heading 1":
+                p.paragraph_format.page_break_before = False
+                break
 
     def add_field(paragraph) -> None:
         run = paragraph.add_run()
