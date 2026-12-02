@@ -824,6 +824,36 @@ ret2csu 的优点是通用：只要程序有 `__libc_csu_init`，就能在缺少
 
 另一个细节是 libc 版本。靶场目录里附带了一个 2.23 的 `libc.so.6`，但容器实际加载的是 2.31。本实验没有强行 `LD_PRELOAD` 旧 libc，而是用“泄露 `write` + 本机 libc 偏移”的方式计算 `execve`；这样 exploit 不依赖靶场附带的 libc 文件，只需要保证运行环境和 `LIBC` 指向的 libc 一致。报告中的 `leaked write` 与 `libc base` 是一次具体运行的结果，ASLR 会改变它们，但 `write`/`execve` 的偏移关系不变。
 
+## 10.6 栈布局的算术与调试要点
+
+`csu` payload 的每一段都有明确用途，长度可以逐段相加：
+
+| 区段 | 长度（字节） | 作用 |
+| --- | --- | --- |
+| `A × 0x88` | 136 | 填满 `buf[128]` + saved rbp |
+| `csu_end` | 8 | `pop rbx/rbp/r12/r13/r14/r15` 的入口 |
+| 六个寄存器值 | 48 | 依次是 rbx、rbp、r12、r13、r14、r15 |
+| `csu_front` | 8 | 进入 gadget 中部，设置 rdx/rsi/rdi 并 call |
+| `0x38` 填充 | 56 | `add rsp,8` + 6 个 `pop` 的消耗 |
+| `last` | 8 | 下一阶段的 `main` 或返回地址 |
+| 合计 | 264（0x108） | 小于漏洞 `read` 的 0x200 |
+
+`0x38` 不是随手填的：`call [r12+rbx*8]` 会压入 8 字节返回地址，`csu_front` 末尾的 `add rsp,8` 先丢掉它，随后 `pop rbx/rbp/r12/r13/r14/r15` 再吃掉 48 字节，合计 56 = 0x38。少填或多填都会让最后的 `ret` 落到错误位置。
+
+在 `0x400609`（`call [r12+rbx*8]`）处，三个阶段期望的寄存器如下：
+
+| 阶段 | rdi（r15d） | rsi（r14） | rdx（r13） | r12 | rbx / rbp |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1 | `write@got` | 8 | `write@got` | 0 / 1 |
+| 2 | 0 | `bss` | 16 | `read@got` | 0 / 1 |
+| 3 | `bss+8` | 0 | 0 | `bss` | 0 / 1 |
+
+`mov edi,r15d` 会把 `rdi` 的高 32 位清零，所以第 3 阶段的 `rdi=bss+8` 仍然是完整的 64 位地址；`rbp=1` 是让 `cmp rbx,rbp` 在 `rbx` 从 0 加到 1 后相等，从而跳出 `jne` 循环。如果 `rbp` 不为 1，gadget 会继续执行 `call [r12+rbx*8]`，很容易跳到非法地址。
+
+## 10.7 与 ret2libc 的对照
+
+ret2libc1/2/3 是 32 位、用栈传参，只需要控制 `[esp]`/`[esp+4]`；ret2csu 是 64 位、用寄存器传参，难点从“排栈”变成“找能写 rdi/rsi/rdx 的 gadget”。本题没有 `pop rdi; ret` 之类的短 gadget，所以借用了编译器生成的 `__libc_csu_init`；如果程序编译时把这个函数优化掉，ret2csu 就不成立，需要改用 `pop rdi; ret`、ret2dlresolve 或 SROP。这也是本实验把 ret2csu 作为“中级”、把 ret2dlresolve 作为“高级”的原因：前者依赖编译器留下的通用代码，后者依赖动态链接器的实现细节。
+
 # 11 高级 ROP：ret2dlresolve
 
 ## 11.1 题目与目标
