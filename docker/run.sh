@@ -26,6 +26,7 @@ fi
 exec docker run --rm -it \
     --platform linux/amd64 \
     --cap-add=SYS_PTRACE \
+    --ulimit core=0:0 \
     --security-opt seccomp=unconfined \
     -e TERM=xterm-256color \
     -e LANG=C.UTF-8 \
