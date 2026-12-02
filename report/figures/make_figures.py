@@ -20,7 +20,26 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 OUT = Path(__file__).resolve().parent
 
 # ---- 字体 -----------------------------------------------------------------
-CN_PATH = "/System/Library/Fonts/Supplemental/Songti.ttc"
+# 注册 macOS 用户字体目录里的仿宋；matplotlib 默认不会扫描 ~/Library/Fonts。
+_HOME = Path.home()
+for _font in [
+    _HOME / "Library/Fonts/仿宋GB2312.ttf",
+    _HOME / "Library/Fonts/FangZhengFangSong-GBK-1.ttf",
+]:
+    if _font.exists():
+        fm.fontManager.addfont(str(_font))
+
+
+def _find_cn() -> str:
+    for _name in ["FangSong_GB2312", "FZFangSong-Z02", "Songti SC"]:
+        try:
+            return fm.findfont(_name, fallback_to_default=False)
+        except Exception:
+            continue
+    return "/System/Library/Fonts/Supplemental/Songti.ttc"
+
+
+CN_PATH = _find_cn()
 MONO_PATH = "/System/Library/Fonts/Menlo.ttc"
 CN = fm.FontProperties(fname=CN_PATH) if Path(CN_PATH).exists() else fm.FontProperties(family="serif")
 MONO = fm.FontProperties(fname=MONO_PATH) if Path(MONO_PATH).exists() else fm.FontProperties(family="monospace")

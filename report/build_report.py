@@ -85,8 +85,13 @@ def ensure_reference_docx() -> None:
         if rfonts is None:
             rfonts = OxmlElement("w:rFonts")
             rpr.append(rfonts)
+        for attr in ("asciiTheme", "hAnsiTheme", "eastAsiaTheme", "cstheme"):
+            key = qn(f"w:{attr}")
+            if key in rfonts.attrib:
+                del rfonts.attrib[key]
         rfonts.set(qn("w:ascii"), ascii_font)
         rfonts.set(qn("w:hAnsi"), ascii_font)
+        rfonts.set(qn("w:cs"), ascii_font)
         rfonts.set(qn("w:eastAsia"), ea_font)
 
     def get_style(name: str, kind=WD_STYLE_TYPE.PARAGRAPH):
@@ -94,6 +99,29 @@ def ensure_reference_docx() -> None:
             return doc.styles[name]
         except KeyError:
             return doc.styles.add_style(name, kind)
+
+    # docDefaults 也要改：否则 Compact/Table 等继承主题字体的样式会漏成 Calibri/等线。
+    styles_el = doc.styles.element
+    doc_defaults = styles_el.find(qn("w:docDefaults"))
+    if doc_defaults is not None:
+        rpr_default = doc_defaults.find(qn("w:rPrDefault"))
+        if rpr_default is not None:
+            rpr = rpr_default.find(qn("w:rPr"))
+            if rpr is None:
+                rpr = OxmlElement("w:rPr")
+                rpr_default.append(rpr)
+            rfonts = rpr.find(qn("w:rFonts"))
+            if rfonts is None:
+                rfonts = OxmlElement("w:rFonts")
+                rpr.append(rfonts)
+            for attr in ("asciiTheme", "hAnsiTheme", "eastAsiaTheme", "cstheme"):
+                key = qn(f"w:{attr}")
+                if key in rfonts.attrib:
+                    del rfonts.attrib[key]
+            rfonts.set(qn("w:ascii"), "Times New Roman")
+            rfonts.set(qn("w:hAnsi"), "Times New Roman")
+            rfonts.set(qn("w:cs"), "Times New Roman")
+            rfonts.set(qn("w:eastAsia"), "仿宋")
 
     normal = get_style("Normal")
     set_font(normal, "Times New Roman", "仿宋", 11)
@@ -111,25 +139,25 @@ def ensure_reference_docx() -> None:
         st.paragraph_format.space_after = Pt(6)
 
     h1 = get_style("Heading 1")
-    set_font(h1, "Times New Roman", "黑体", 17, bold=True, color="1F3864")
+    set_font(h1, "Times New Roman", "仿宋", 17, bold=True, color="1F3864")
     h1.paragraph_format.page_break_before = True
     h1.paragraph_format.space_before = Pt(12)
     h1.paragraph_format.space_after = Pt(6)
 
     h2 = get_style("Heading 2")
-    set_font(h2, "Times New Roman", "黑体", 13, bold=True, color="1F3864")
+    set_font(h2, "Times New Roman", "仿宋", 13, bold=True, color="1F3864")
     h2.paragraph_format.space_before = Pt(12)
     h2.paragraph_format.space_after = Pt(4)
 
     h3 = get_style("Heading 3")
-    set_font(h3, "Times New Roman", "黑体", 11.5, bold=True, color="333333")
+    set_font(h3, "Times New Roman", "仿宋", 11.5, bold=True, color="333333")
 
     title = get_style("Title")
-    set_font(title, "Times New Roman", "黑体", 26, bold=True, color="1F3864")
+    set_font(title, "Times New Roman", "仿宋", 26, bold=True, color="1F3864")
     title.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
     subtitle = get_style("Subtitle")
-    set_font(subtitle, "Times New Roman", "黑体", 15, bold=False, color="333333")
+    set_font(subtitle, "Times New Roman", "仿宋", 15, bold=False, color="333333")
     subtitle.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
     author = get_style("Author")
@@ -142,16 +170,16 @@ def ensure_reference_docx() -> None:
 
     for name in ["Caption", "Image Caption", "Table Caption"]:
         st = get_style(name)
-        set_font(st, "Times New Roman", "宋体", 9.5, color="555555")
+        set_font(st, "Times New Roman", "仿宋", 9.5, color="555555")
         st.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
     code = get_style("Source Code")
-    set_font(code, "Menlo", "宋体", 8.5)
+    set_font(code, "Menlo", "仿宋", 8.5)
     code.paragraph_format.line_spacing = 1.05
     code.paragraph_format.space_after = Pt(0)
 
     verb = get_style("Verbatim Char", WD_STYLE_TYPE.CHARACTER)
-    set_font(verb, "Menlo", "宋体", 9)
+    set_font(verb, "Menlo", "仿宋", 9)
 
     doc.save(REF)
     print("[*] reference.docx 已生成", REF)
