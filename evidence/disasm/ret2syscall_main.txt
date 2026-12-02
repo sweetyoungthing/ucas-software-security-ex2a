@@ -1,0 +1,70 @@
+
+targets/ret2syscall:     file format elf32-i386
+
+
+Disassembly of section .text:
+
+08048e24 <main>:
+ 8048e24:	55                   	push   ebp
+ 8048e25:	89 e5                	mov    ebp,esp
+ 8048e27:	83 e4 f0             	and    esp,0xfffffff0
+ 8048e2a:	83 c4 80             	add    esp,0xffffff80
+ 8048e2d:	a1 c0 a4 0e 08       	mov    eax,ds:0x80ea4c0
+ 8048e32:	c7 44 24 0c 00 00 00 	mov    DWORD PTR [esp+0xc],0x0
+ 8048e39:	00 
+ 8048e3a:	c7 44 24 08 02 00 00 	mov    DWORD PTR [esp+0x8],0x2
+ 8048e41:	00 
+ 8048e42:	c7 44 24 04 00 00 00 	mov    DWORD PTR [esp+0x4],0x0
+ 8048e49:	00 
+ 8048e4a:	89 04 24             	mov    DWORD PTR [esp],eax
+ 8048e4d:	e8 0e 6b 00 00       	call   804f960 <_IO_setvbuf>
+ 8048e52:	a1 c4 a4 0e 08       	mov    eax,ds:0x80ea4c4
+ 8048e57:	c7 44 24 0c 00 00 00 	mov    DWORD PTR [esp+0xc],0x0
+ 8048e5e:	00 
+ 8048e5f:	c7 44 24 08 01 00 00 	mov    DWORD PTR [esp+0x8],0x1
+ 8048e66:	00 
+ 8048e67:	c7 44 24 04 00 00 00 	mov    DWORD PTR [esp+0x4],0x0
+ 8048e6e:	00 
+ 8048e6f:	89 04 24             	mov    DWORD PTR [esp],eax
+ 8048e72:	e8 e9 6a 00 00       	call   804f960 <_IO_setvbuf>
+ 8048e77:	c7 04 24 10 e4 0b 08 	mov    DWORD PTR [esp],0x80be410
+ 8048e7e:	e8 5d 69 00 00       	call   804f7e0 <_IO_puts>
+ 8048e83:	c7 04 24 3b e4 0b 08 	mov    DWORD PTR [esp],0x80be43b
+ 8048e8a:	e8 51 69 00 00       	call   804f7e0 <_IO_puts>
+ 8048e8f:	8d 44 24 1c          	lea    eax,[esp+0x1c]
+ 8048e93:	89 04 24             	mov    DWORD PTR [esp],eax
+ 8048e96:	e8 b5 67 00 00       	call   804f650 <_IO_gets>
+ 8048e9b:	b8 00 00 00 00       	mov    eax,0x0
+ 8048ea0:	c9                   	leave  
+ 8048ea1:	c3                   	ret    
+ 8048ea2:	66 90                	xchg   ax,ax
+ 8048ea4:	66 90                	xchg   ax,ax
+ 8048ea6:	66 90                	xchg   ax,ax
+ 8048ea8:	66 90                	xchg   ax,ax
+ 8048eaa:	66 90                	xchg   ax,ax
+ 8048eac:	66 90                	xchg   ax,ax
+ 8048eae:	66 90                	xchg   ax,ax
+
+08048eb0 <__libc_start_main>:
+ 8048eb0:	55                   	push   ebp
+ 8048eb1:	b8 00 00 00 00       	mov    eax,0x0
+ 8048eb6:	57                   	push   edi
+ 8048eb7:	56                   	push   esi
+ 8048eb8:	53                   	push   ebx
+ 8048eb9:	83 ec 4c             	sub    esp,0x4c
+ 8048ebc:	85 c0                	test   eax,eax
+ 8048ebe:	8b 6c 24 70          	mov    ebp,DWORD PTR [esp+0x70]
+ 8048ec2:	8b 74 24 74          	mov    esi,DWORD PTR [esp+0x74]
+ 8048ec6:	0f 84 c1 02 00 00    	je     804918d <__libc_start_main+0x2dd>
+ 8048ecc:	8b 15 00 00 00 00    	mov    edx,DWORD PTR ds:0x0
+ 8048ed2:	31 c0                	xor    eax,eax
+ 8048ed4:	85 d2                	test   edx,edx
+ 8048ed6:	0f 94 c0             	sete   al
+ 8048ed9:	8b 54 24 64          	mov    edx,DWORD PTR [esp+0x64]
+ 8048edd:	a3 10 ad 0e 08       	mov    ds:0x80ead10,eax
+ 8048ee2:	8b 44 24 68          	mov    eax,DWORD PTR [esp+0x68]
+ 8048ee6:	8d 44 90 04          	lea    eax,[eax+edx*4+0x4]
+ 8048eea:	8b 54 24 78          	mov    edx,DWORD PTR [esp+0x78]
+ 8048eee:	a3 4c b5 0e 08       	mov    ds:0x80eb54c,eax
+ 8048ef3:	89 15 c4 9f 0e 08    	mov    DWORD PTR ds:0x80e9fc4,edx
+ 8048ef9:	8d b4 26 00 00 00 00 	lea    esi,[esi+eiz*1+0x0]

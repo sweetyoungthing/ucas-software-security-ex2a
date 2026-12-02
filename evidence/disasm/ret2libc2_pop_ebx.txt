@@ -1,0 +1,1 @@
+0x0804843d : pop ebx ; ret

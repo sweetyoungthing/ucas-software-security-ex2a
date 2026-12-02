@@ -1,0 +1,79 @@
+{
+  "generated_at": "2026-12-02T09:00:29+00:00",
+  "environment": {
+    "uname": "Linux 56a051d4fefb 6.12.76-linuxkit #1 SMP Thu Jun 25 13:45:40 UTC 2026 x86_64 x86_64",
+    "python": "3.8.10",
+    "pwntools": "4.15.1",
+    "gcc": "gcc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0",
+    "ld": "GNU ld (GNU Binutils for Ubuntu) 2.34",
+    "libc": "ldd (Ubuntu GLIBC 2.31-0ubuntu9.17) 2.31",
+    "qemu": "qemu-i386 version 4.2.1 (Debian 1:4.2-3ubuntu6.30)"
+  },
+  "cases": [
+    {
+      "name": "ret2text",
+      "script": "basic/ret2text/exploit.py",
+      "marker": "PWNED_ret2text",
+      "returncode": 0,
+      "passed": true,
+      "log": "evidence/runs/ret2text.log"
+    },
+    {
+      "name": "ret2shellcode",
+      "script": "basic/ret2shellcode/exploit.py",
+      "marker": "PWNED_ret2shellcode",
+      "returncode": 0,
+      "passed": true,
+      "log": "evidence/runs/ret2shellcode.log"
+    },
+    {
+      "name": "ret2syscall",
+      "script": "basic/ret2syscall/exploit.py",
+      "marker": "PWNED_ret2syscall",
+      "returncode": 0,
+      "passed": true,
+      "log": "evidence/runs/ret2syscall.log"
+    },
+    {
+      "name": "ret2libc1",
+      "script": "basic/ret2libc1/exploit.py",
+      "marker": "PWNED_ret2libc1",
+      "returncode": 0,
+      "passed": true,
+      "log": "evidence/runs/ret2libc1.log"
+    },
+    {
+      "name": "ret2libc2",
+      "script": "basic/ret2libc2/exploit.py",
+      "marker": "PWNED_ret2libc2",
+      "returncode": 0,
+      "passed": true,
+      "log": "evidence/runs/ret2libc2.log"
+    },
+    {
+      "name": "ret2libc3",
+      "script": "basic/ret2libc3/exploit.py",
+      "marker": "PWNED_ret2libc3",
+      "returncode": 0,
+      "passed": true,
+      "log": "evidence/runs/ret2libc3.log"
+    },
+    {
+      "name": "ret2csu",
+      "script": "medium/ret2csu/exploit.py",
+      "marker": "PWNED_ret2csu",
+      "returncode": 0,
+      "passed": true,
+      "log": "evidence/runs/ret2csu.log"
+    },
+    {
+      "name": "ret2dlresolve",
+      "script": "advanced/ret2dlresolve/exploit.py",
+      "marker": "PWNED_ret2dlresolve",
+      "returncode": 0,
+      "passed": true,
+      "log": "evidence/runs/ret2dlresolve.log"
+    }
+  ],
+  "all_passed": true
+}

@@ -1,0 +1,111 @@
+===== targets/ret2syscall =====
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 03 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - GNU
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           Intel 80386
+  Version:                           0x1
+  Entry point address:               0x8048d0a
+  Start of program headers:          52 (bytes into file)
+  Start of section headers:          665644 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         6
+  Size of section headers:           40 (bytes)
+  Number of section headers:         36
+  Section header string table index: 33
+
+
+Elf file type is EXEC (Executable file)
+Entry point 0x8048d0a
+There are 6 program headers, starting at offset 52
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  LOAD           0x000000 0x08048000 0x08048000 0xa07d9 0xa07d9 R E 0x1000
+  LOAD           0x0a0f44 0x080e9f44 0x080e9f44 0x0103c 0x023c0 RW  0x1000
+  NOTE           0x0000f4 0x080480f4 0x080480f4 0x00044 0x00044 R   0x4
+  TLS            0x0a0f44 0x080e9f44 0x080e9f44 0x00010 0x00028 R   0x4
+  GNU_STACK      0x000000 0x00000000 0x00000000 0x00000 0x00000 RW  0x10
+  GNU_RELRO      0x0a0f44 0x080e9f44 0x080e9f44 0x000bc 0x000bc R   0x1
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .note.ABI-tag .note.gnu.build-id .rel.plt .init .plt .text __libc_freeres_fn __libc_thread_freeres_fn .fini .rodata __libc_subfreeres __libc_atexit __libc_thread_subfreeres .eh_frame .gcc_except_table 
+   01     .tdata .init_array .fini_array .jcr .data.rel.ro .got .got.plt .data .bss __libc_freeres_ptrs 
+   02     .note.ABI-tag .note.gnu.build-id 
+   03     .tdata .tbss 
+   04     
+   05     .tdata .init_array .fini_array .jcr .data.rel.ro .got 
+
+There are 36 section headers, starting at offset 0xa282c:
+
+Section Headers:
+  [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            00000000 000000 000000 00      0   0  0
+  [ 1] .note.ABI-tag     NOTE            080480f4 0000f4 000020 00   A  0   0  4
+  [ 2] .note.gnu.build-i NOTE            08048114 000114 000024 00   A  0   0  4
+  [ 3] .rel.plt          REL             08048138 000138 000070 08   A  0   5  4
+  [ 4] .init             PROGBITS        080481a8 0001a8 000023 00  AX  0   0  4
+  [ 5] .plt              PROGBITS        080481d0 0001d0 0000e0 00  AX  0   0 16
+  [ 6] .text             PROGBITS        080482b0 0002b0 0755c4 00  AX  0   0 16
+  [ 7] __libc_freeres_fn PROGBITS        080bd880 075880 000ad6 00  AX  0   0 16
+  [ 8] __libc_thread_fre PROGBITS        080be360 076360 00006f 00  AX  0   0 16
+  [ 9] .fini             PROGBITS        080be3d0 0763d0 000014 00  AX  0   0  4
+  [10] .rodata           PROGBITS        080be400 076400 01bfd0 00   A  0   0 32
+  [11] __libc_subfreeres PROGBITS        080da3d0 0923d0 00002c 00   A  0   0  4
+  [12] __libc_atexit     PROGBITS        080da3fc 0923fc 000004 00   A  0   0  4
+  [13] __libc_thread_sub PROGBITS        080da400 092400 000004 00   A  0   0  4
+  [14] .eh_frame         PROGBITS        080da404 092404 00e304 00   A  0   0  4
+  [15] .gcc_except_table PROGBITS        080e8708 0a0708 0000d1 00   A  0   0  1
+  [16] .tdata            PROGBITS        080e9f44 0a0f44 000010 00 WAT  0   0  4
+  [17] .tbss             NOBITS          080e9f54 0a0f54 000018 00 WAT  0   0  4
+  [18] .init_array       INIT_ARRAY      080e9f54 0a0f54 000008 00  WA  0   0  4
+  [19] .fini_array       FINI_ARRAY      080e9f5c 0a0f5c 000008 00  WA  0   0  4
+  [20] .jcr              PROGBITS        080e9f64 0a0f64 000004 00  WA  0   0  4
+  [21] .data.rel.ro      PROGBITS        080e9f80 0a0f80 000070 00  WA  0   0 32
+  [22] .got              PROGBITS        080e9ff0 0a0ff0 000008 04  WA  0   0  4
+  [23] .got.plt          PROGBITS        080ea000 0a1000 000044 04  WA  0   0  4
+  [24] .data             PROGBITS        080ea060 0a1060 000f20 00  WA  0   0 32
+  [25] .bss              NOBITS          080eaf80 0a1f80 00136c 00  WA  0   0 32
+  [26] __libc_freeres_pt NOBITS          080ec2ec 0a1f80 000018 00  WA  0   0  4
+  [27] .comment          PROGBITS        00000000 0a1f80 00002b 01  MS  0   0  1
+  [28] .debug_aranges    PROGBITS        00000000 0a1fab 000020 00      0   0  1
+  [29] .debug_info       PROGBITS        00000000 0a1fcb 0002f7 00      0   0  1
+  [30] .debug_abbrev     PROGBITS        00000000 0a22c2 0000de 00      0   0  1
+  [31] .debug_line       PROGBITS        00000000 0a23a0 0000b4 00      0   0  1
+  [32] .debug_str        PROGBITS        00000000 0a2454 00024c 01  MS  0   0  1
+  [33] .shstrtab         STRTAB          00000000 0a26a0 00018c 00      0   0  1
+  [34] .symtab           SYMTAB          00000000 0a2dcc 008cf0 10     35 1072  4
+  [35] .strtab           STRTAB          00000000 0ababc 007f40 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  p (processor specific)
+
+
+There is no dynamic section in this file.
+
+
+Relocation section '.rel.plt' at offset 0x138 contains 14 entries:
+ Offset     Info    Type            Sym.Value  Sym. Name
+080ea040  0000002a R_386_IRELATIVE  
+080ea03c  0000002a R_386_IRELATIVE  
+080ea038  0000002a R_386_IRELATIVE  
+080ea034  0000002a R_386_IRELATIVE  
+080ea030  0000002a R_386_IRELATIVE  
+080ea02c  0000002a R_386_IRELATIVE  
+080ea028  0000002a R_386_IRELATIVE  
+080ea024  0000002a R_386_IRELATIVE  
+080ea020  0000002a R_386_IRELATIVE  
+080ea01c  0000002a R_386_IRELATIVE  
+080ea018  0000002a R_386_IRELATIVE  
+080ea014  0000002a R_386_IRELATIVE  
+080ea010  0000002a R_386_IRELATIVE  
+080ea00c  0000002a R_386_IRELATIVE  

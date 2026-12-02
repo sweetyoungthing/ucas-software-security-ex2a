@@ -1,0 +1,312 @@
+
+targets/main_partial_relro_32:     file format elf32-i386
+
+
+Disassembly of section .init:
+
+08049000 <_init>:
+ 8049000:	f3 0f 1e fb          	endbr32 
+ 8049004:	53                   	push   ebx
+ 8049005:	83 ec 08             	sub    esp,0x8
+ 8049008:	e8 d3 00 00 00       	call   80490e0 <__x86.get_pc_thunk.bx>
+ 804900d:	81 c3 f3 2f 00 00    	add    ebx,0x2ff3
+ 8049013:	8b 83 f4 ff ff ff    	mov    eax,DWORD PTR [ebx-0xc]
+ 8049019:	85 c0                	test   eax,eax
+ 804901b:	74 02                	je     804901f <_init+0x1f>
+ 804901d:	ff d0                	call   eax
+ 804901f:	83 c4 08             	add    esp,0x8
+ 8049022:	5b                   	pop    ebx
+ 8049023:	c3                   	ret    
+
+Disassembly of section .plt:
+
+08049030 <.plt>:
+ 8049030:	ff 35 04 c0 04 08    	push   DWORD PTR ds:0x804c004
+ 8049036:	ff 25 08 c0 04 08    	jmp    DWORD PTR ds:0x804c008
+ 804903c:	00 00                	add    BYTE PTR [eax],al
+	...
+
+08049040 <setbuf@plt>:
+ 8049040:	ff 25 0c c0 04 08    	jmp    DWORD PTR ds:0x804c00c
+ 8049046:	68 00 00 00 00       	push   0x0
+ 804904b:	e9 e0 ff ff ff       	jmp    8049030 <.plt>
+
+08049050 <read@plt>:
+ 8049050:	ff 25 10 c0 04 08    	jmp    DWORD PTR ds:0x804c010
+ 8049056:	68 08 00 00 00       	push   0x8
+ 804905b:	e9 d0 ff ff ff       	jmp    8049030 <.plt>
+
+08049060 <strlen@plt>:
+ 8049060:	ff 25 14 c0 04 08    	jmp    DWORD PTR ds:0x804c014
+ 8049066:	68 10 00 00 00       	push   0x10
+ 804906b:	e9 c0 ff ff ff       	jmp    8049030 <.plt>
+
+08049070 <__libc_start_main@plt>:
+ 8049070:	ff 25 18 c0 04 08    	jmp    DWORD PTR ds:0x804c018
+ 8049076:	68 18 00 00 00       	push   0x18
+ 804907b:	e9 b0 ff ff ff       	jmp    8049030 <.plt>
+
+08049080 <write@plt>:
+ 8049080:	ff 25 1c c0 04 08    	jmp    DWORD PTR ds:0x804c01c
+ 8049086:	68 20 00 00 00       	push   0x20
+ 804908b:	e9 a0 ff ff ff       	jmp    8049030 <.plt>
+
+Disassembly of section .text:
+
+08049090 <_start>:
+ 8049090:	f3 0f 1e fb          	endbr32 
+ 8049094:	31 ed                	xor    ebp,ebp
+ 8049096:	5e                   	pop    esi
+ 8049097:	89 e1                	mov    ecx,esp
+ 8049099:	83 e4 f0             	and    esp,0xfffffff0
+ 804909c:	50                   	push   eax
+ 804909d:	54                   	push   esp
+ 804909e:	52                   	push   edx
+ 804909f:	e8 23 00 00 00       	call   80490c7 <_start+0x37>
+ 80490a4:	81 c3 5c 2f 00 00    	add    ebx,0x2f5c
+ 80490aa:	8d 83 10 d3 ff ff    	lea    eax,[ebx-0x2cf0]
+ 80490b0:	50                   	push   eax
+ 80490b1:	8d 83 a0 d2 ff ff    	lea    eax,[ebx-0x2d60]
+ 80490b7:	50                   	push   eax
+ 80490b8:	51                   	push   ecx
+ 80490b9:	56                   	push   esi
+ 80490ba:	c7 c0 ec 91 04 08    	mov    eax,0x80491ec
+ 80490c0:	50                   	push   eax
+ 80490c1:	e8 aa ff ff ff       	call   8049070 <__libc_start_main@plt>
+ 80490c6:	f4                   	hlt    
+ 80490c7:	8b 1c 24             	mov    ebx,DWORD PTR [esp]
+ 80490ca:	c3                   	ret    
+ 80490cb:	66 90                	xchg   ax,ax
+ 80490cd:	66 90                	xchg   ax,ax
+ 80490cf:	90                   	nop
+
+080490d0 <_dl_relocate_static_pie>:
+ 80490d0:	f3 0f 1e fb          	endbr32 
+ 80490d4:	c3                   	ret    
+ 80490d5:	66 90                	xchg   ax,ax
+ 80490d7:	66 90                	xchg   ax,ax
+ 80490d9:	66 90                	xchg   ax,ax
+ 80490db:	66 90                	xchg   ax,ax
+ 80490dd:	66 90                	xchg   ax,ax
+ 80490df:	90                   	nop
+
+080490e0 <__x86.get_pc_thunk.bx>:
+ 80490e0:	8b 1c 24             	mov    ebx,DWORD PTR [esp]
+ 80490e3:	c3                   	ret    
+ 80490e4:	66 90                	xchg   ax,ax
+ 80490e6:	66 90                	xchg   ax,ax
+ 80490e8:	66 90                	xchg   ax,ax
+ 80490ea:	66 90                	xchg   ax,ax
+ 80490ec:	66 90                	xchg   ax,ax
+ 80490ee:	66 90                	xchg   ax,ax
+
+080490f0 <deregister_tm_clones>:
+ 80490f0:	b8 28 c0 04 08       	mov    eax,0x804c028
+ 80490f5:	3d 28 c0 04 08       	cmp    eax,0x804c028
+ 80490fa:	74 24                	je     8049120 <deregister_tm_clones+0x30>
+ 80490fc:	b8 00 00 00 00       	mov    eax,0x0
+ 8049101:	85 c0                	test   eax,eax
+ 8049103:	74 1b                	je     8049120 <deregister_tm_clones+0x30>
+ 8049105:	55                   	push   ebp
+ 8049106:	89 e5                	mov    ebp,esp
+ 8049108:	83 ec 14             	sub    esp,0x14
+ 804910b:	68 28 c0 04 08       	push   0x804c028
+ 8049110:	ff d0                	call   eax
+ 8049112:	83 c4 10             	add    esp,0x10
+ 8049115:	c9                   	leave  
+ 8049116:	c3                   	ret    
+ 8049117:	8d b4 26 00 00 00 00 	lea    esi,[esi+eiz*1+0x0]
+ 804911e:	66 90                	xchg   ax,ax
+ 8049120:	c3                   	ret    
+ 8049121:	8d b4 26 00 00 00 00 	lea    esi,[esi+eiz*1+0x0]
+ 8049128:	8d b4 26 00 00 00 00 	lea    esi,[esi+eiz*1+0x0]
+ 804912f:	90                   	nop
+
+08049130 <register_tm_clones>:
+ 8049130:	b8 28 c0 04 08       	mov    eax,0x804c028
+ 8049135:	2d 28 c0 04 08       	sub    eax,0x804c028
+ 804913a:	89 c2                	mov    edx,eax
+ 804913c:	c1 e8 1f             	shr    eax,0x1f
+ 804913f:	c1 fa 02             	sar    edx,0x2
+ 8049142:	01 d0                	add    eax,edx
+ 8049144:	d1 f8                	sar    eax,1
+ 8049146:	74 20                	je     8049168 <register_tm_clones+0x38>
+ 8049148:	ba 00 00 00 00       	mov    edx,0x0
+ 804914d:	85 d2                	test   edx,edx
+ 804914f:	74 17                	je     8049168 <register_tm_clones+0x38>
+ 8049151:	55                   	push   ebp
+ 8049152:	89 e5                	mov    ebp,esp
+ 8049154:	83 ec 10             	sub    esp,0x10
+ 8049157:	50                   	push   eax
+ 8049158:	68 28 c0 04 08       	push   0x804c028
+ 804915d:	ff d2                	call   edx
+ 804915f:	83 c4 10             	add    esp,0x10
+ 8049162:	c9                   	leave  
+ 8049163:	c3                   	ret    
+ 8049164:	8d 74 26 00          	lea    esi,[esi+eiz*1+0x0]
+ 8049168:	c3                   	ret    
+ 8049169:	8d b4 26 00 00 00 00 	lea    esi,[esi+eiz*1+0x0]
+
+08049170 <__do_global_dtors_aux>:
+ 8049170:	f3 0f 1e fb          	endbr32 
+ 8049174:	80 3d 28 c0 04 08 00 	cmp    BYTE PTR ds:0x804c028,0x0
+ 804917b:	75 1b                	jne    8049198 <__do_global_dtors_aux+0x28>
+ 804917d:	55                   	push   ebp
+ 804917e:	89 e5                	mov    ebp,esp
+ 8049180:	83 ec 08             	sub    esp,0x8
+ 8049183:	e8 68 ff ff ff       	call   80490f0 <deregister_tm_clones>
+ 8049188:	c6 05 28 c0 04 08 01 	mov    BYTE PTR ds:0x804c028,0x1
+ 804918f:	c9                   	leave  
+ 8049190:	c3                   	ret    
+ 8049191:	8d b4 26 00 00 00 00 	lea    esi,[esi+eiz*1+0x0]
+ 8049198:	c3                   	ret    
+ 8049199:	8d b4 26 00 00 00 00 	lea    esi,[esi+eiz*1+0x0]
+
+080491a0 <frame_dummy>:
+ 80491a0:	f3 0f 1e fb          	endbr32 
+ 80491a4:	eb 8a                	jmp    8049130 <register_tm_clones>
+
+080491a6 <vuln>:
+ 80491a6:	55                   	push   ebp
+ 80491a7:	89 e5                	mov    ebp,esp
+ 80491a9:	53                   	push   ebx
+ 80491aa:	83 ec 74             	sub    esp,0x74
+ 80491ad:	e8 2e ff ff ff       	call   80490e0 <__x86.get_pc_thunk.bx>
+ 80491b2:	81 c3 4e 2e 00 00    	add    ebx,0x2e4e
+ 80491b8:	8b 83 f8 ff ff ff    	mov    eax,DWORD PTR [ebx-0x8]
+ 80491be:	8b 00                	mov    eax,DWORD PTR [eax]
+ 80491c0:	83 ec 08             	sub    esp,0x8
+ 80491c3:	8d 55 94             	lea    edx,[ebp-0x6c]
+ 80491c6:	52                   	push   edx
+ 80491c7:	50                   	push   eax
+ 80491c8:	e8 73 fe ff ff       	call   8049040 <setbuf@plt>
+ 80491cd:	83 c4 10             	add    esp,0x10
+ 80491d0:	83 ec 04             	sub    esp,0x4
+ 80491d3:	68 00 01 00 00       	push   0x100
+ 80491d8:	8d 45 94             	lea    eax,[ebp-0x6c]
+ 80491db:	50                   	push   eax
+ 80491dc:	6a 00                	push   0x0
+ 80491de:	e8 6d fe ff ff       	call   8049050 <read@plt>
+ 80491e3:	83 c4 10             	add    esp,0x10
+ 80491e6:	90                   	nop
+ 80491e7:	8b 5d fc             	mov    ebx,DWORD PTR [ebp-0x4]
+ 80491ea:	c9                   	leave  
+ 80491eb:	c3                   	ret    
+
+080491ec <main>:
+ 80491ec:	8d 4c 24 04          	lea    ecx,[esp+0x4]
+ 80491f0:	83 e4 f0             	and    esp,0xfffffff0
+ 80491f3:	ff 71 fc             	push   DWORD PTR [ecx-0x4]
+ 80491f6:	55                   	push   ebp
+ 80491f7:	89 e5                	mov    ebp,esp
+ 80491f9:	57                   	push   edi
+ 80491fa:	53                   	push   ebx
+ 80491fb:	51                   	push   ecx
+ 80491fc:	83 ec 7c             	sub    esp,0x7c
+ 80491ff:	e8 dc fe ff ff       	call   80490e0 <__x86.get_pc_thunk.bx>
+ 8049204:	81 c3 fc 2d 00 00    	add    ebx,0x2dfc
+ 804920a:	c7 45 84 57 65 6c 63 	mov    DWORD PTR [ebp-0x7c],0x636c6557
+ 8049211:	c7 45 88 6f 6d 65 20 	mov    DWORD PTR [ebp-0x78],0x20656d6f
+ 8049218:	c7 45 8c 74 6f 20 58 	mov    DWORD PTR [ebp-0x74],0x58206f74
+ 804921f:	c7 45 90 44 43 54 46 	mov    DWORD PTR [ebp-0x70],0x46544344
+ 8049226:	c7 45 94 32 30 31 35 	mov    DWORD PTR [ebp-0x6c],0x35313032
+ 804922d:	c7 45 98 7e 21 0a 00 	mov    DWORD PTR [ebp-0x68],0xa217e
+ 8049234:	8d 55 9c             	lea    edx,[ebp-0x64]
+ 8049237:	b8 00 00 00 00       	mov    eax,0x0
+ 804923c:	b9 13 00 00 00       	mov    ecx,0x13
+ 8049241:	89 d7                	mov    edi,edx
+ 8049243:	f3 ab                	rep stos DWORD PTR es:[edi],eax
+ 8049245:	8b 83 fc ff ff ff    	mov    eax,DWORD PTR [ebx-0x4]
+ 804924b:	8b 00                	mov    eax,DWORD PTR [eax]
+ 804924d:	83 ec 08             	sub    esp,0x8
+ 8049250:	8d 55 84             	lea    edx,[ebp-0x7c]
+ 8049253:	52                   	push   edx
+ 8049254:	50                   	push   eax
+ 8049255:	e8 e6 fd ff ff       	call   8049040 <setbuf@plt>
+ 804925a:	83 c4 10             	add    esp,0x10
+ 804925d:	83 ec 0c             	sub    esp,0xc
+ 8049260:	8d 45 84             	lea    eax,[ebp-0x7c]
+ 8049263:	50                   	push   eax
+ 8049264:	e8 f7 fd ff ff       	call   8049060 <strlen@plt>
+ 8049269:	83 c4 10             	add    esp,0x10
+ 804926c:	83 ec 04             	sub    esp,0x4
+ 804926f:	50                   	push   eax
+ 8049270:	8d 45 84             	lea    eax,[ebp-0x7c]
+ 8049273:	50                   	push   eax
+ 8049274:	6a 01                	push   0x1
+ 8049276:	e8 05 fe ff ff       	call   8049080 <write@plt>
+ 804927b:	83 c4 10             	add    esp,0x10
+ 804927e:	e8 23 ff ff ff       	call   80491a6 <vuln>
+ 8049283:	b8 00 00 00 00       	mov    eax,0x0
+ 8049288:	8d 65 f4             	lea    esp,[ebp-0xc]
+ 804928b:	59                   	pop    ecx
+ 804928c:	5b                   	pop    ebx
+ 804928d:	5f                   	pop    edi
+ 804928e:	5d                   	pop    ebp
+ 804928f:	8d 61 fc             	lea    esp,[ecx-0x4]
+ 8049292:	c3                   	ret    
+ 8049293:	66 90                	xchg   ax,ax
+ 8049295:	66 90                	xchg   ax,ax
+ 8049297:	66 90                	xchg   ax,ax
+ 8049299:	66 90                	xchg   ax,ax
+ 804929b:	66 90                	xchg   ax,ax
+ 804929d:	66 90                	xchg   ax,ax
+ 804929f:	90                   	nop
+
+080492a0 <__libc_csu_init>:
+ 80492a0:	f3 0f 1e fb          	endbr32 
+ 80492a4:	55                   	push   ebp
+ 80492a5:	e8 6b 00 00 00       	call   8049315 <__x86.get_pc_thunk.bp>
+ 80492aa:	81 c5 56 2d 00 00    	add    ebp,0x2d56
+ 80492b0:	57                   	push   edi
+ 80492b1:	56                   	push   esi
+ 80492b2:	53                   	push   ebx
+ 80492b3:	83 ec 0c             	sub    esp,0xc
+ 80492b6:	89 eb                	mov    ebx,ebp
+ 80492b8:	8b 7c 24 28          	mov    edi,DWORD PTR [esp+0x28]
+ 80492bc:	e8 3f fd ff ff       	call   8049000 <_init>
+ 80492c1:	8d 9d 08 ff ff ff    	lea    ebx,[ebp-0xf8]
+ 80492c7:	8d 85 04 ff ff ff    	lea    eax,[ebp-0xfc]
+ 80492cd:	29 c3                	sub    ebx,eax
+ 80492cf:	c1 fb 02             	sar    ebx,0x2
+ 80492d2:	74 29                	je     80492fd <__libc_csu_init+0x5d>
+ 80492d4:	31 f6                	xor    esi,esi
+ 80492d6:	8d b4 26 00 00 00 00 	lea    esi,[esi+eiz*1+0x0]
+ 80492dd:	8d 76 00             	lea    esi,[esi+0x0]
+ 80492e0:	83 ec 04             	sub    esp,0x4
+ 80492e3:	57                   	push   edi
+ 80492e4:	ff 74 24 2c          	push   DWORD PTR [esp+0x2c]
+ 80492e8:	ff 74 24 2c          	push   DWORD PTR [esp+0x2c]
+ 80492ec:	ff 94 b5 04 ff ff ff 	call   DWORD PTR [ebp+esi*4-0xfc]
+ 80492f3:	83 c6 01             	add    esi,0x1
+ 80492f6:	83 c4 10             	add    esp,0x10
+ 80492f9:	39 f3                	cmp    ebx,esi
+ 80492fb:	75 e3                	jne    80492e0 <__libc_csu_init+0x40>
+ 80492fd:	83 c4 0c             	add    esp,0xc
+ 8049300:	5b                   	pop    ebx
+ 8049301:	5e                   	pop    esi
+ 8049302:	5f                   	pop    edi
+ 8049303:	5d                   	pop    ebp
+ 8049304:	c3                   	ret    
+ 8049305:	8d b4 26 00 00 00 00 	lea    esi,[esi+eiz*1+0x0]
+ 804930c:	8d 74 26 00          	lea    esi,[esi+eiz*1+0x0]
+
+08049310 <__libc_csu_fini>:
+ 8049310:	f3 0f 1e fb          	endbr32 
+ 8049314:	c3                   	ret    
+
+08049315 <__x86.get_pc_thunk.bp>:
+ 8049315:	8b 2c 24             	mov    ebp,DWORD PTR [esp]
+ 8049318:	c3                   	ret    
+
+Disassembly of section .fini:
+
+0804931c <_fini>:
+ 804931c:	f3 0f 1e fb          	endbr32 
+ 8049320:	53                   	push   ebx
+ 8049321:	83 ec 08             	sub    esp,0x8
+ 8049324:	e8 b7 fd ff ff       	call   80490e0 <__x86.get_pc_thunk.bx>
+ 8049329:	81 c3 d7 2c 00 00    	add    ebx,0x2cd7
+ 804932f:	83 c4 08             	add    esp,0x8
+ 8049332:	5b                   	pop    ebx
+ 8049333:	c3                   	ret    

@@ -1,0 +1,2 @@
+0x080bb196 : pop eax ; ret
+0x0806eb90 : pop edx ; pop ecx ; pop ebx ; ret

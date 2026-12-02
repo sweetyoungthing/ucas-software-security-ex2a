@@ -1,0 +1,12 @@
+0xff7d2120 in ?? ()
+Breakpoint 1 at 0x80486ae: file ret2text.c, line 24.
+
+Breakpoint 1, 0x080486ae in main () at ret2text.c:24
+24	ret2text.c: No such file or directory.
+ebp            0xffffed68          0xffffed68
+eax            0xffffecfc          -4868
+esp            0xffffece0          0xffffece0
+0xffffece0:	0xffffecfc	0x00000000	0x00000001	0x00000000
+0xffffecf0:	0x00000000	0x00000000	0xff7fd000	0x00000000
+#0  0x080486ae in main () at ret2text.c:24
+[Inferior 1 (process 1) detached]

