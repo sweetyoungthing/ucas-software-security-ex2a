@@ -140,13 +140,13 @@ def ensure_reference_docx() -> None:
         st.paragraph_format.space_after = Pt(6)
 
     h1 = get_style("Heading 1")
-    set_font(h1, "Times New Roman", "仿宋", 17, bold=True, color="1F3864")
+    set_font(h1, "Times New Roman", "仿宋", 17, bold=True, color="000000")
     h1.paragraph_format.page_break_before = True
     h1.paragraph_format.space_before = Pt(12)
     h1.paragraph_format.space_after = Pt(6)
 
     h2 = get_style("Heading 2")
-    set_font(h2, "Times New Roman", "仿宋", 13, bold=True, color="1F3864")
+    set_font(h2, "Times New Roman", "仿宋", 13, bold=True, color="000000")
     h2.paragraph_format.space_before = Pt(12)
     h2.paragraph_format.space_after = Pt(4)
 

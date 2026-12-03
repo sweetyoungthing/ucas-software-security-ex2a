@@ -103,7 +103,7 @@ h1 {
   font-family: "Times New Roman", "FangSong_GB2312", "FZFangSong-Z02", "仿宋", "FangSong", serif;
   font-size: 17pt;
   font-weight: bold;
-  color: #1F3864;
+  color: #000000;
   border-bottom: 2px solid #1F3864;
   padding-bottom: 2mm;
   margin: 0 0 5mm 0;
@@ -115,7 +115,7 @@ h2 {
   font-family: "Times New Roman", "FangSong_GB2312", "FZFangSong-Z02", "仿宋", "FangSong", serif;
   font-size: 13pt;
   font-weight: bold;
-  color: #1F3864;
+  color: #000000;
   margin: 1.3em 0 0.45em 0;
   break-after: avoid;
   bookmark-level: 2;
